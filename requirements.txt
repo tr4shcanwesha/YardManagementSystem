@@ -1,3 +1,6 @@
 streamlit>=1.32
 easyocr>=1.7.2
 Pillow>=10.0.0
+qrcode>=7.4
+supabase>=2.0.0
+python-dotenv>=1.0.0

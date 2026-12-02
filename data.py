@@ -2,11 +2,14 @@
 
 from datetime import datetime, timedelta
 from typing import TypedDict
+from uuid import uuid4
 
 
 class Vehicle(TypedDict):
+    pass_id: str
     vehicle: str
     carrier: str
+    goods: str
     arrival: str
     entry_time: str
     exit_time: str
@@ -106,8 +109,10 @@ def create_mock_vehicles() -> list[Vehicle]:
     for vehicle, carrier, status, dwell in QUEUE_VEHICLES:
         entered = now - timedelta(minutes=dwell)
         vehicles.append({
+            "pass_id": uuid4().hex[:12].upper(),
             "vehicle": vehicle,
             "carrier": carrier,
+            "goods": "General freight",
             "arrival": entered.strftime("%I:%M %p"),
             "entry_time": entered.isoformat(),
             "exit_time": "",
@@ -121,8 +126,10 @@ def create_mock_vehicles() -> list[Vehicle]:
     for (vehicle, carrier, dwell), slot in zip(YARD_VEHICLES, OCCUPIED_SLOT_IDS):
         entered = now - timedelta(minutes=dwell)
         vehicles.append({
+            "pass_id": uuid4().hex[:12].upper(),
             "vehicle": vehicle,
             "carrier": carrier,
+            "goods": "General freight",
             "arrival": entered.strftime("%I:%M %p"),
             "entry_time": entered.isoformat(),
             "exit_time": "",
@@ -137,8 +144,10 @@ def create_mock_vehicles() -> list[Vehicle]:
         exited = now - timedelta(days=days_ago, hours=2)
         entered = exited - timedelta(minutes=turnaround)
         vehicles.append({
+            "pass_id": uuid4().hex[:12].upper(),
             "vehicle": vehicle,
             "carrier": carrier,
+            "goods": "General freight",
             "arrival": entered.strftime("%I:%M %p"),
             "entry_time": entered.isoformat(),
             "exit_time": exited.isoformat(),

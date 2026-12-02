@@ -1,3 +1,18 @@
+create table if not exists public.vehicle_entries (
+  pass_id text primary key,
+  vehicle_number text not null,
+  carrier text not null,
+  goods text not null,
+  arrival_time timestamptz not null,
+  exit_time timestamptz,
+  status text not null,
+  location text not null check (location in ('queue', 'yard', 'exited')),
+  parking_slot text,
+  dwell_minutes integer not null default 0 check (dwell_minutes >= 0),
+  turnaround_minutes integer not null default 0 check (turnaround_minutes >= 0),
+  created_at timestamptz not null default now()
+);
+
 create table if not exists public.vehicles (
   vehicle_id text primary key,
   plate_number text not null,
@@ -62,3 +77,5 @@ create table if not exists public.queue_rl_experiences (
   done boolean not null,
   primary key (episode, step)
 );
+
+notify pgrst, 'reload schema';

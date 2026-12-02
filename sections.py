@@ -5,18 +5,25 @@ from datetime import datetime, timedelta
 from hashlib import sha256
 from io import BytesIO
 import re
+from uuid import uuid4
 
 import numpy as np
 import streamlit as st
 from PIL import Image, ImageEnhance, ImageOps
 
 from components import duration, escaped, html, pill
+from database import DatabaseError, save_vehicle_entry
 from data import (
     Activity,
     BLOCKED_SLOTS,
     ICON,
     SLOT_IDS,
     Vehicle,
+)
+from vehicle_pass import (
+    build_vehicle_pass,
+    generate_printable_vehicle_pass,
+    generate_vehicle_pass_qr,
 )
 
 
@@ -144,6 +151,7 @@ def _reset_vehicle_photo() -> None:
         "vehicle_entry_ocr_source",
         "vehicle_entry_ocr_plate",
         "vehicle_entry_ocr_confidence",
+        "vehicle_entry_pending_plate",
     ):
         st.session_state.pop(key, None)
 
@@ -406,6 +414,7 @@ def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> N
     if st.session_state.pop("vehicle_entry_clear_form_on_next_run", False):
         st.session_state["vehicle_entry_vehicle_number"] = ""
         st.session_state["vehicle_entry_carrier"] = ""
+        st.session_state["vehicle_entry_goods"] = ""
     if st.session_state.pop("vehicle_entry_clear_photo_on_next_run", False):
         _reset_vehicle_photo()
 
@@ -453,7 +462,7 @@ def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> N
                                     st.session_state["vehicle_entry_ocr_status"] = "detected"
                                     st.session_state["vehicle_entry_ocr_plate"] = plate
                                     st.session_state["vehicle_entry_ocr_confidence"] = confidence
-                                    st.session_state["vehicle_entry_vehicle_number"] = plate
+                                    st.session_state["vehicle_entry_pending_plate"] = plate
                         st.rerun()
 
             photo_bytes = st.session_state.get("vehicle_entry_photo_bytes")
@@ -470,7 +479,8 @@ def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> N
             if photo_bytes is not None and ocr_status == "detected":
                 confidence = st.session_state["vehicle_entry_ocr_confidence"]
                 st.caption(
-                    f'Detected plate: {st.session_state["vehicle_entry_ocr_plate"]}'
+                    "Vehicle number filled in registration: "
+                    f'{st.session_state["vehicle_entry_ocr_plate"]}'
                 )
                 st.progress(confidence, text=f"OCR confidence · {confidence:.0%}")
             elif photo_bytes is not None and ocr_status == "not_found":
@@ -484,16 +494,25 @@ def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> N
     with registration_column:
         with st.container(border=True):
             html('<div class="card-h"><h3>Vehicle registration</h3></div>')
+            detected_plate = st.session_state.pop("vehicle_entry_pending_plate", None)
+            if detected_plate:
+                st.session_state["vehicle_entry_vehicle_number"] = detected_plate
             with st.form("vehicle_entry_form", clear_on_submit=True):
                 vehicle_number = st.text_input(
-                    "Vehicle number",
+                    "Vehicle number (required)",
                     placeholder="TS09 AB 4821",
                     key="vehicle_entry_vehicle_number",
                 )
                 carrier = st.text_input(
-                    "Carrier",
+                    "Carrier (required)",
                     placeholder="e.g. BlueDart Logistics",
                     key="vehicle_entry_carrier",
+                )
+                goods = st.text_input(
+                    "Goods / cargo (required)",
+                    placeholder="e.g. Packaged electronics",
+                    max_chars=140,
+                    key="vehicle_entry_goods",
                 )
                 submitted = st.form_submit_button(
                     "Register",
@@ -503,8 +522,12 @@ def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> N
             if submitted:
                 compact_number = re.sub(r"[^A-Z0-9]", "", vehicle_number.upper())
                 match = PLATE_PATTERN.fullmatch(compact_number)
-                if not match or not carrier.strip():
-                    st.error("Enter a valid vehicle number and carrier.")
+                if not match:
+                    st.error("Enter a valid Indian vehicle number, for example TS09 AB 4821.")
+                elif not carrier.strip():
+                    st.error("Enter the carrier name.")
+                elif not goods.strip():
+                    st.error("Enter a goods / cargo description.")
                 else:
                     state, district, series, number = match.groups()
                     normalized_number = f"{state}{district} {series} {number}"
@@ -518,9 +541,11 @@ def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> N
                         st.error("This vehicle is already inside the yard.")
                     else:
                         now = datetime.now().replace(second=0, microsecond=0)
-                        vehicles.append({
+                        new_vehicle: Vehicle = {
+                            "pass_id": uuid4().hex[:12].upper(),
                             "vehicle": normalized_number,
                             "carrier": carrier.strip(),
+                            "goods": goods.strip(),
                             "arrival": now.strftime("%I:%M %p"),
                             "entry_time": now.isoformat(),
                             "exit_time": "",
@@ -529,16 +554,63 @@ def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> N
                             "slot": "",
                             "dwell_minutes": 0,
                             "turnaround_minutes": 0,
-                        })
-                        _record_activity(
-                            activity,
-                            f"{normalized_number} registered at vehicle entry",
-                            "enter",
-                        )
-                        st.session_state["vehicle_entry_clear_form_on_next_run"] = True
-                        st.session_state["vehicle_entry_clear_photo_on_next_run"] = True
-                        st.toast(f"{normalized_number} registered successfully.", icon="✅")
-                        st.rerun()
+                        }
+                        try:
+                            save_vehicle_entry(new_vehicle)
+                        except DatabaseError as error:
+                            st.error(f"Vehicle entry was not saved: {error}")
+                        else:
+                            st.session_state["database_load_error"] = ""
+                            vehicles.append(new_vehicle)
+                            st.session_state["generated_vehicle_pass_id"] = new_vehicle["pass_id"]
+                            _record_activity(
+                                activity,
+                                f"{normalized_number} registered at vehicle entry",
+                                "enter",
+                            )
+                            st.session_state["vehicle_entry_clear_form_on_next_run"] = True
+                            st.session_state["vehicle_entry_clear_photo_on_next_run"] = True
+                            st.toast(f"{normalized_number} registered successfully.", icon="✅")
+                            st.rerun()
+
+    generated_pass_id = st.session_state.get("generated_vehicle_pass_id")
+    generated_vehicle = next(
+        (vehicle for vehicle in vehicles if vehicle["pass_id"] == generated_pass_id),
+        None,
+    )
+    if generated_vehicle is not None:
+        pass_data = build_vehicle_pass(generated_vehicle)
+        qr_code = generate_vehicle_pass_qr(pass_data)
+        with st.container(border=True):
+            st.subheader("Vehicle entry pass")
+            st.caption("Scan the QR code to read the complete visit details and vehicle analysis.")
+            details_column, qr_column = st.columns([2, 1], gap="medium")
+            with details_column:
+                st.markdown(f"**Pass ID:** {pass_data['pass_id']}")
+                st.markdown(f"**Vehicle number:** {pass_data['vehicle_number']}")
+                st.markdown(f"**Carrier:** {pass_data['carrier']}")
+                st.markdown(f"**Goods / cargo:** {pass_data['goods']}")
+                st.markdown(f"**Arrival time:** {pass_data['arrival_time_local']}")
+                st.markdown(f"**Status:** {pass_data['status']}")
+                analysis = pass_data["analysis"]
+                st.metric("Time on site", analysis["dwell_duration"])
+                st.info(f"{analysis['assessment']} — {analysis['summary']}")
+            with qr_column:
+                st.image(qr_code, caption="Scan for pass details and analysis", width=220)
+                st.download_button(
+                    "Download printable pass",
+                    data=generate_printable_vehicle_pass(pass_data, qr_code),
+                    file_name=f"vehicle-pass-{pass_data['pass_id']}.html",
+                    mime="text/html",
+                    key=f"download_printable_pass_{pass_data['pass_id']}",
+                )
+                st.download_button(
+                    "Download QR code",
+                    data=qr_code,
+                    file_name=f"vehicle-pass-{pass_data['pass_id']}.png",
+                    mime="image/png",
+                    key=f"download_vehicle_pass_{pass_data['pass_id']}",
+                )
 
     st.subheader("Queue snapshot")
     queue = [vehicle for vehicle in vehicles if vehicle["location"] == "queue"]
