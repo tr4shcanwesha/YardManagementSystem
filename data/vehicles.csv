@@ -1,0 +1,501 @@
+vehicle_id,plate_number,vehicle_type,carrier,driver_id
+VH0001,TS10MI2084,trailer,Apex Freight,DR6155
+VH0002,TS09EH9830,truck,BlueRoute Cargo,DR8019
+VH0003,TS06YB2796,truck,Apex Freight,DR3621
+VH0004,TS12QI1188,trailer,NorthStar Logistics,DR9797
+VH0005,TS12AX5315,truck,SwiftTrans,DR3927
+VH0006,TS13TG3504,container_truck,BlueRoute Cargo,DR3646
+VH0007,TS05DL6038,container_truck,Apex Freight,DR1949
+VH0008,TS06YR3060,container_truck,Apex Freight,DR8787
+VH0009,TS13YX4295,truck,BlueRoute Cargo,DR7537
+VH0010,TS08HC6539,truck,NorthStar Logistics,DR4770
+VH0011,TS08CB6413,truck,NorthStar Logistics,DR9423
+VH0012,TS14SP4981,trailer,Metro Haulage,DR7669
+VH0013,TS11OX1887,truck,NorthStar Logistics,DR1993
+VH0014,TS08RO3296,container_truck,Metro Haulage,DR4006
+VH0015,TS06BU9856,truck,NorthStar Logistics,DR2528
+VH0016,TS05FM1035,truck,Metro Haulage,DR5345
+VH0017,TS15WP3536,truck,Apex Freight,DR5861
+VH0018,TS10BB8811,trailer,SwiftTrans,DR9701
+VH0019,TS06TC4853,container_truck,Metro Haulage,DR2964
+VH0020,TS11VS9565,trailer,BlueRoute Cargo,DR5272
+VH0021,TS15JO6180,truck,NorthStar Logistics,DR1152
+VH0022,TS08QI3170,container_truck,BlueRoute Cargo,DR2127
+VH0023,TS09TZ9666,truck,NorthStar Logistics,DR5905
+VH0024,TS06XR3546,container_truck,BlueRoute Cargo,DR5616
+VH0025,TS09QP5114,trailer,NorthStar Logistics,DR2512
+VH0026,TS07UI3647,container_truck,Metro Haulage,DR8007
+VH0027,TS05LS3426,truck,Metro Haulage,DR3088
+VH0028,TS15HV2684,truck,BlueRoute Cargo,DR7658
+VH0029,TS07NA3938,container_truck,BlueRoute Cargo,DR7745
+VH0030,TS05PH4269,truck,Metro Haulage,DR6728
+VH0031,TS10IC5573,truck,BlueRoute Cargo,DR9346
+VH0032,TS07SI1626,truck,NorthStar Logistics,DR8119
+VH0033,TS14GI1727,truck,Metro Haulage,DR1027
+VH0034,TS08LN2146,trailer,BlueRoute Cargo,DR6143
+VH0035,TS15NK7592,trailer,BlueRoute Cargo,DR3085
+VH0036,TS07TS5930,trailer,Metro Haulage,DR9977
+VH0037,TS14UK8618,truck,Metro Haulage,DR8244
+VH0038,TS06JQ6491,truck,NorthStar Logistics,DR4848
+VH0039,TS05HP2193,truck,Metro Haulage,DR7790
+VH0040,TS11HE1090,truck,NorthStar Logistics,DR7965
+VH0041,TS05RH2988,container_truck,Metro Haulage,DR3184
+VH0042,TS14XQ7991,container_truck,SwiftTrans,DR8305
+VH0043,TS09YY9540,truck,Metro Haulage,DR4919
+VH0044,TS10KR2320,truck,Apex Freight,DR3471
+VH0045,TS11NK9890,trailer,Metro Haulage,DR7812
+VH0046,TS05YS7232,container_truck,Metro Haulage,DR1096
+VH0047,TS13ZT4613,container_truck,Metro Haulage,DR4595
+VH0048,TS15ZM3704,truck,Metro Haulage,DR3091
+VH0049,TS15AC8022,truck,Apex Freight,DR8564
+VH0050,TS10KY7211,truck,BlueRoute Cargo,DR7906
+VH0051,TS10HU2124,truck,NorthStar Logistics,DR1508
+VH0052,TS07PV2874,container_truck,SwiftTrans,DR4571
+VH0053,TS06YF6096,container_truck,NorthStar Logistics,DR1420
+VH0054,TS08CS4978,trailer,NorthStar Logistics,DR5941
+VH0055,TS10RN7071,container_truck,NorthStar Logistics,DR9289
+VH0056,TS06NL8532,truck,Apex Freight,DR8135
+VH0057,TS12ON5397,container_truck,BlueRoute Cargo,DR5022
+VH0058,TS14TV7209,container_truck,BlueRoute Cargo,DR1470
+VH0059,TS10IT5526,truck,SwiftTrans,DR1166
+VH0060,TS13YH8800,truck,Metro Haulage,DR8342
+VH0061,TS09VS7046,truck,Metro Haulage,DR9698
+VH0062,TS12IJ5118,container_truck,Apex Freight,DR2976
+VH0063,TS07GG8933,truck,BlueRoute Cargo,DR9595
+VH0064,TS10FJ1231,container_truck,SwiftTrans,DR3073
+VH0065,TS07UY9042,container_truck,NorthStar Logistics,DR1200
+VH0066,TS05IP2869,truck,NorthStar Logistics,DR7565
+VH0067,TS07ZS5978,trailer,NorthStar Logistics,DR5066
+VH0068,TS08YQ7232,container_truck,Metro Haulage,DR8253
+VH0069,TS05TX2625,container_truck,Apex Freight,DR4457
+VH0070,TS07AN8381,truck,SwiftTrans,DR8699
+VH0071,TS12CV4824,truck,BlueRoute Cargo,DR4241
+VH0072,TS07CB3718,truck,BlueRoute Cargo,DR5728
+VH0073,TS09QR9090,truck,Metro Haulage,DR2317
+VH0074,TS09AC4750,container_truck,SwiftTrans,DR1339
+VH0075,TS15OI3973,trailer,SwiftTrans,DR8141
+VH0076,TS10KV2713,container_truck,Apex Freight,DR6403
+VH0077,TS05OC6153,truck,BlueRoute Cargo,DR6296
+VH0078,TS12NB4073,container_truck,SwiftTrans,DR6927
+VH0079,TS13EJ8178,trailer,Metro Haulage,DR2989
+VH0080,TS09RA7684,trailer,NorthStar Logistics,DR4681
+VH0081,TS12WJ9337,container_truck,BlueRoute Cargo,DR7807
+VH0082,TS08TQ3236,truck,NorthStar Logistics,DR5526
+VH0083,TS09XJ9022,container_truck,Apex Freight,DR8316
+VH0084,TS11OK4090,truck,Apex Freight,DR7274
+VH0085,TS11MV3492,truck,Metro Haulage,DR1606
+VH0086,TS12DQ8486,container_truck,NorthStar Logistics,DR3361
+VH0087,TS10TW7512,container_truck,NorthStar Logistics,DR6383
+VH0088,TS12RB2121,truck,Apex Freight,DR5708
+VH0089,TS06OF5906,truck,NorthStar Logistics,DR1753
+VH0090,TS08QN3950,truck,Apex Freight,DR3868
+VH0091,TS12SE4804,container_truck,Metro Haulage,DR5161
+VH0092,TS13FC8237,trailer,BlueRoute Cargo,DR5901
+VH0093,TS08MP2747,trailer,Apex Freight,DR7248
+VH0094,TS15MI1132,trailer,SwiftTrans,DR1803
+VH0095,TS14ZL4588,container_truck,Apex Freight,DR5106
+VH0096,TS15UB6061,trailer,Metro Haulage,DR1546
+VH0097,TS11FG3165,trailer,SwiftTrans,DR6994
+VH0098,TS09XK2886,container_truck,Metro Haulage,DR2233
+VH0099,TS13LC7464,container_truck,NorthStar Logistics,DR5332
+VH0100,TS09SM7086,truck,NorthStar Logistics,DR4830
+VH0101,TS08UC8606,trailer,BlueRoute Cargo,DR7689
+VH0102,TS06DH9807,truck,Apex Freight,DR7367
+VH0103,TS11SX3531,trailer,Metro Haulage,DR2622
+VH0104,TS10GO8285,truck,Apex Freight,DR6942
+VH0105,TS11IG3001,truck,Metro Haulage,DR2501
+VH0106,TS10HE4362,trailer,NorthStar Logistics,DR4394
+VH0107,TS14AI3370,container_truck,Apex Freight,DR9850
+VH0108,TS10ZZ4898,truck,SwiftTrans,DR6304
+VH0109,TS13DX2041,truck,Metro Haulage,DR8344
+VH0110,TS14BX9543,trailer,BlueRoute Cargo,DR8504
+VH0111,TS11VD9032,truck,Metro Haulage,DR2204
+VH0112,TS14US9984,trailer,BlueRoute Cargo,DR7240
+VH0113,TS06ZW2874,truck,SwiftTrans,DR4522
+VH0114,TS11NX2557,container_truck,BlueRoute Cargo,DR7992
+VH0115,TS06CC2527,truck,Metro Haulage,DR2582
+VH0116,TS13RK3002,container_truck,Metro Haulage,DR6793
+VH0117,TS14JL2697,container_truck,SwiftTrans,DR9313
+VH0118,TS10RL2882,trailer,BlueRoute Cargo,DR4705
+VH0119,TS15RA5381,container_truck,NorthStar Logistics,DR3955
+VH0120,TS07SV7566,container_truck,NorthStar Logistics,DR3324
+VH0121,TS08MN8432,container_truck,BlueRoute Cargo,DR3578
+VH0122,TS05EF1815,trailer,NorthStar Logistics,DR5458
+VH0123,TS08YQ2864,truck,BlueRoute Cargo,DR8043
+VH0124,TS15JB4612,trailer,Metro Haulage,DR1897
+VH0125,TS09JK2965,truck,NorthStar Logistics,DR9149
+VH0126,TS08QR6802,truck,NorthStar Logistics,DR7505
+VH0127,TS14NS7626,truck,Metro Haulage,DR5743
+VH0128,TS12WL2443,truck,Metro Haulage,DR2734
+VH0129,TS09XK4630,trailer,BlueRoute Cargo,DR3754
+VH0130,TS10LX3419,trailer,Apex Freight,DR2684
+VH0131,TS06FY9095,truck,Metro Haulage,DR8354
+VH0132,TS10EO2118,trailer,Metro Haulage,DR8245
+VH0133,TS13CJ8565,container_truck,Metro Haulage,DR1616
+VH0134,TS14TQ7299,container_truck,Metro Haulage,DR1672
+VH0135,TS13EB8381,trailer,NorthStar Logistics,DR6626
+VH0136,TS12OQ9564,truck,SwiftTrans,DR3600
+VH0137,TS15TB6482,container_truck,NorthStar Logistics,DR6401
+VH0138,TS15TE6461,trailer,NorthStar Logistics,DR3317
+VH0139,TS07TW2388,container_truck,BlueRoute Cargo,DR7171
+VH0140,TS15QC7937,container_truck,SwiftTrans,DR6928
+VH0141,TS08HE3538,truck,NorthStar Logistics,DR5846
+VH0142,TS15KY3147,container_truck,SwiftTrans,DR7172
+VH0143,TS07XO1715,truck,Metro Haulage,DR6968
+VH0144,TS12HR4918,container_truck,BlueRoute Cargo,DR8684
+VH0145,TS09YM9239,trailer,SwiftTrans,DR7859
+VH0146,TS05UP7081,container_truck,SwiftTrans,DR2680
+VH0147,TS09OQ3414,container_truck,Metro Haulage,DR2502
+VH0148,TS11QL4862,container_truck,Metro Haulage,DR2337
+VH0149,TS15KZ3392,truck,Apex Freight,DR1627
+VH0150,TS12OT1086,trailer,NorthStar Logistics,DR1311
+VH0151,TS13ND5720,container_truck,Apex Freight,DR5934
+VH0152,TS12CD9189,truck,SwiftTrans,DR9782
+VH0153,TS09NA6780,truck,Apex Freight,DR7825
+VH0154,TS13QZ9316,truck,SwiftTrans,DR1333
+VH0155,TS05LZ2106,truck,BlueRoute Cargo,DR4950
+VH0156,TS07BL9945,trailer,BlueRoute Cargo,DR3868
+VH0157,TS07CW8498,container_truck,NorthStar Logistics,DR5807
+VH0158,TS13MR8756,container_truck,BlueRoute Cargo,DR1599
+VH0159,TS10ID7029,truck,Metro Haulage,DR7553
+VH0160,TS12WP7018,container_truck,SwiftTrans,DR5369
+VH0161,TS13JK2680,truck,NorthStar Logistics,DR6372
+VH0162,TS07WO6759,truck,Metro Haulage,DR1693
+VH0163,TS05CV7655,trailer,BlueRoute Cargo,DR9406
+VH0164,TS15ZO1570,container_truck,Apex Freight,DR2101
+VH0165,TS14EV8371,truck,BlueRoute Cargo,DR7095
+VH0166,TS10UI5089,trailer,NorthStar Logistics,DR1424
+VH0167,TS09YI8311,truck,Apex Freight,DR5678
+VH0168,TS12FW8292,truck,NorthStar Logistics,DR6236
+VH0169,TS09FW3852,trailer,BlueRoute Cargo,DR9335
+VH0170,TS05LR7044,container_truck,Metro Haulage,DR3126
+VH0171,TS12QN7708,truck,SwiftTrans,DR2208
+VH0172,TS13LE3981,trailer,Apex Freight,DR8088
+VH0173,TS07FK4694,container_truck,BlueRoute Cargo,DR9501
+VH0174,TS07UJ9740,truck,NorthStar Logistics,DR9234
+VH0175,TS15TX6531,trailer,SwiftTrans,DR1674
+VH0176,TS09UG7825,truck,SwiftTrans,DR1496
+VH0177,TS08ZZ7653,truck,BlueRoute Cargo,DR8430
+VH0178,TS08KT3353,truck,BlueRoute Cargo,DR6231
+VH0179,TS13RD6228,container_truck,Apex Freight,DR8642
+VH0180,TS09MT7850,truck,Apex Freight,DR3616
+VH0181,TS12QO9171,trailer,BlueRoute Cargo,DR9148
+VH0182,TS08SL1797,container_truck,NorthStar Logistics,DR5609
+VH0183,TS09RA2761,container_truck,Metro Haulage,DR3194
+VH0184,TS05SR4189,container_truck,BlueRoute Cargo,DR5728
+VH0185,TS15TD3108,truck,NorthStar Logistics,DR7453
+VH0186,TS08TQ7576,trailer,SwiftTrans,DR1659
+VH0187,TS13OE9446,truck,Apex Freight,DR6373
+VH0188,TS14KQ9351,truck,SwiftTrans,DR9025
+VH0189,TS15DN6040,truck,NorthStar Logistics,DR8775
+VH0190,TS05SP3793,container_truck,SwiftTrans,DR7229
+VH0191,TS05OK7861,truck,Apex Freight,DR7765
+VH0192,TS05WE9498,truck,Apex Freight,DR6325
+VH0193,TS13KR6804,truck,BlueRoute Cargo,DR8932
+VH0194,TS09WG9011,truck,BlueRoute Cargo,DR8861
+VH0195,TS06SV9899,container_truck,Metro Haulage,DR7464
+VH0196,TS10OU5201,truck,Metro Haulage,DR4505
+VH0197,TS07DT4920,truck,Apex Freight,DR1831
+VH0198,TS11KW8739,truck,NorthStar Logistics,DR3252
+VH0199,TS12PU4267,container_truck,BlueRoute Cargo,DR6262
+VH0200,TS08RX1611,truck,Apex Freight,DR7846
+VH0201,TS07XJ1613,container_truck,NorthStar Logistics,DR5888
+VH0202,TS15RQ9092,truck,Apex Freight,DR9261
+VH0203,TS12UI4050,truck,NorthStar Logistics,DR6523
+VH0204,TS15MN9442,trailer,BlueRoute Cargo,DR2421
+VH0205,TS08AI7284,truck,Apex Freight,DR8319
+VH0206,TS09UL4871,truck,NorthStar Logistics,DR2936
+VH0207,TS09WD5833,truck,BlueRoute Cargo,DR4618
+VH0208,TS10NW9998,truck,Metro Haulage,DR9806
+VH0209,TS06QO9653,container_truck,BlueRoute Cargo,DR2279
+VH0210,TS14RE3695,truck,BlueRoute Cargo,DR9525
+VH0211,TS06QO1911,trailer,Metro Haulage,DR3161
+VH0212,TS15ZJ1356,truck,Metro Haulage,DR5169
+VH0213,TS06RB2130,trailer,Metro Haulage,DR1519
+VH0214,TS15NL7266,truck,Metro Haulage,DR7184
+VH0215,TS07UL2943,trailer,Apex Freight,DR9802
+VH0216,TS05JO9920,truck,Metro Haulage,DR9715
+VH0217,TS08XY2848,truck,NorthStar Logistics,DR7868
+VH0218,TS05OT1797,truck,Apex Freight,DR1724
+VH0219,TS07QJ4836,truck,SwiftTrans,DR6224
+VH0220,TS07VQ4621,container_truck,Metro Haulage,DR5923
+VH0221,TS15VN9120,trailer,NorthStar Logistics,DR6642
+VH0222,TS11EJ7167,container_truck,Apex Freight,DR9813
+VH0223,TS07ZO1944,container_truck,SwiftTrans,DR7761
+VH0224,TS08KU2295,truck,Metro Haulage,DR7079
+VH0225,TS11VT1647,trailer,NorthStar Logistics,DR4082
+VH0226,TS09AG4113,truck,NorthStar Logistics,DR8846
+VH0227,TS10YJ7236,trailer,Metro Haulage,DR9743
+VH0228,TS12DZ8692,truck,BlueRoute Cargo,DR4328
+VH0229,TS07AI7841,truck,BlueRoute Cargo,DR3497
+VH0230,TS12RU6530,truck,BlueRoute Cargo,DR9005
+VH0231,TS10FE9954,trailer,Metro Haulage,DR4015
+VH0232,TS15BY1104,container_truck,Metro Haulage,DR3252
+VH0233,TS13OL1990,truck,SwiftTrans,DR8916
+VH0234,TS05AQ5501,truck,SwiftTrans,DR5697
+VH0235,TS06DQ3439,container_truck,Apex Freight,DR4144
+VH0236,TS06LM8520,truck,SwiftTrans,DR4984
+VH0237,TS05CM7213,truck,Metro Haulage,DR8798
+VH0238,TS11UZ6427,truck,SwiftTrans,DR2562
+VH0239,TS09BC5593,truck,SwiftTrans,DR1539
+VH0240,TS11CJ3661,truck,SwiftTrans,DR4939
+VH0241,TS07ZW2284,trailer,SwiftTrans,DR6666
+VH0242,TS14TM6347,truck,NorthStar Logistics,DR5478
+VH0243,TS07VS7227,truck,NorthStar Logistics,DR5839
+VH0244,TS15EX7383,truck,BlueRoute Cargo,DR6909
+VH0245,TS09DE2430,truck,Apex Freight,DR8061
+VH0246,TS06LR2524,trailer,SwiftTrans,DR6315
+VH0247,TS13HS9537,truck,Apex Freight,DR7237
+VH0248,TS06FN5521,truck,Metro Haulage,DR5911
+VH0249,TS12TT4203,truck,Metro Haulage,DR2752
+VH0250,TS11ZK8212,truck,BlueRoute Cargo,DR8055
+VH0251,TS08PK3910,truck,Metro Haulage,DR6228
+VH0252,TS10MI7437,truck,BlueRoute Cargo,DR2865
+VH0253,TS13AX8563,trailer,Apex Freight,DR8183
+VH0254,TS07UJ4965,container_truck,BlueRoute Cargo,DR3525
+VH0255,TS12SM9755,container_truck,SwiftTrans,DR7853
+VH0256,TS14UC2791,container_truck,Apex Freight,DR6816
+VH0257,TS15MY6432,trailer,Metro Haulage,DR2735
+VH0258,TS13SW4621,truck,Metro Haulage,DR7129
+VH0259,TS07LA8909,container_truck,NorthStar Logistics,DR5840
+VH0260,TS09KO4389,truck,SwiftTrans,DR8912
+VH0261,TS10CJ1732,truck,NorthStar Logistics,DR1370
+VH0262,TS13FR3623,truck,BlueRoute Cargo,DR7985
+VH0263,TS15VN7481,container_truck,NorthStar Logistics,DR4232
+VH0264,TS08IY2025,truck,SwiftTrans,DR2667
+VH0265,TS09VP9646,truck,BlueRoute Cargo,DR7367
+VH0266,TS14FV5873,trailer,SwiftTrans,DR2388
+VH0267,TS07LW3316,truck,SwiftTrans,DR7364
+VH0268,TS12UR3838,truck,SwiftTrans,DR3733
+VH0269,TS14BL1157,truck,Metro Haulage,DR3236
+VH0270,TS11VP7809,container_truck,Metro Haulage,DR9006
+VH0271,TS09HR5729,trailer,Apex Freight,DR8492
+VH0272,TS09YR7010,truck,SwiftTrans,DR1681
+VH0273,TS15YH5877,truck,NorthStar Logistics,DR8368
+VH0274,TS08GZ6744,container_truck,SwiftTrans,DR8015
+VH0275,TS05SL9720,truck,BlueRoute Cargo,DR9827
+VH0276,TS09QV2560,container_truck,Apex Freight,DR7743
+VH0277,TS08EW6277,container_truck,Apex Freight,DR7434
+VH0278,TS11OC2525,trailer,Metro Haulage,DR9447
+VH0279,TS10SA2526,trailer,Metro Haulage,DR6869
+VH0280,TS12IK5646,truck,BlueRoute Cargo,DR9967
+VH0281,TS15YB1752,trailer,NorthStar Logistics,DR8529
+VH0282,TS05NG3161,container_truck,BlueRoute Cargo,DR3604
+VH0283,TS15UF1848,trailer,Metro Haulage,DR6005
+VH0284,TS05GP2276,truck,Apex Freight,DR4705
+VH0285,TS11WE8826,truck,NorthStar Logistics,DR4751
+VH0286,TS10JE7270,trailer,Apex Freight,DR3340
+VH0287,TS12LX4490,trailer,Apex Freight,DR7745
+VH0288,TS06SX7291,container_truck,BlueRoute Cargo,DR8035
+VH0289,TS13TT5668,truck,NorthStar Logistics,DR5942
+VH0290,TS09UB4921,trailer,Metro Haulage,DR7322
+VH0291,TS05LK3162,truck,Metro Haulage,DR7895
+VH0292,TS05SC1225,trailer,BlueRoute Cargo,DR4534
+VH0293,TS15WQ7806,container_truck,Metro Haulage,DR7590
+VH0294,TS06JC9377,truck,Apex Freight,DR3545
+VH0295,TS15UC6081,truck,Metro Haulage,DR4909
+VH0296,TS14TB6067,truck,Apex Freight,DR2956
+VH0297,TS13QZ5247,trailer,Apex Freight,DR7092
+VH0298,TS10ZN5456,trailer,SwiftTrans,DR2046
+VH0299,TS10BP3734,trailer,BlueRoute Cargo,DR3577
+VH0300,TS08XQ1042,container_truck,NorthStar Logistics,DR1201
+VH0301,TS05RZ7870,truck,Apex Freight,DR6272
+VH0302,TS14LD9225,container_truck,NorthStar Logistics,DR3938
+VH0303,TS09YJ6362,container_truck,NorthStar Logistics,DR8483
+VH0304,TS14HO7033,truck,SwiftTrans,DR9083
+VH0305,TS11AH9872,container_truck,BlueRoute Cargo,DR1157
+VH0306,TS09DG9680,container_truck,Apex Freight,DR7878
+VH0307,TS06BH9515,container_truck,Metro Haulage,DR7102
+VH0308,TS11CS2020,trailer,Metro Haulage,DR3141
+VH0309,TS10KO5455,truck,Apex Freight,DR2223
+VH0310,TS06FO8635,container_truck,BlueRoute Cargo,DR7660
+VH0311,TS12ID2481,truck,Apex Freight,DR5984
+VH0312,TS08LM9412,truck,NorthStar Logistics,DR5896
+VH0313,TS13XR5093,truck,NorthStar Logistics,DR8570
+VH0314,TS07GM7098,truck,NorthStar Logistics,DR5240
+VH0315,TS07CZ6432,container_truck,NorthStar Logistics,DR1699
+VH0316,TS11PA7270,truck,Metro Haulage,DR3831
+VH0317,TS07BT5026,container_truck,BlueRoute Cargo,DR9173
+VH0318,TS07NG9614,truck,Apex Freight,DR9907
+VH0319,TS12LS9231,container_truck,BlueRoute Cargo,DR7363
+VH0320,TS09BZ8728,truck,SwiftTrans,DR6856
+VH0321,TS08IR1916,container_truck,Apex Freight,DR7363
+VH0322,TS10SA6761,truck,SwiftTrans,DR3328
+VH0323,TS07PB2478,container_truck,NorthStar Logistics,DR4811
+VH0324,TS14GZ3137,truck,BlueRoute Cargo,DR3907
+VH0325,TS06QL2188,truck,BlueRoute Cargo,DR7481
+VH0326,TS11ZU8982,truck,BlueRoute Cargo,DR3854
+VH0327,TS08VS3872,trailer,Metro Haulage,DR6026
+VH0328,TS14MY1530,truck,Apex Freight,DR6213
+VH0329,TS10XC4899,trailer,BlueRoute Cargo,DR6234
+VH0330,TS15UX6500,container_truck,Metro Haulage,DR1186
+VH0331,TS06XA1788,truck,Metro Haulage,DR8179
+VH0332,TS10RM2661,container_truck,Metro Haulage,DR4695
+VH0333,TS10ID2215,truck,BlueRoute Cargo,DR3787
+VH0334,TS14TP1507,trailer,Metro Haulage,DR3703
+VH0335,TS08NW9849,truck,BlueRoute Cargo,DR5612
+VH0336,TS12EB6911,truck,NorthStar Logistics,DR8005
+VH0337,TS08DA4390,container_truck,Apex Freight,DR5781
+VH0338,TS12PV5341,container_truck,NorthStar Logistics,DR9914
+VH0339,TS12BI8204,truck,Metro Haulage,DR5315
+VH0340,TS15DC6632,trailer,SwiftTrans,DR7782
+VH0341,TS11RV8779,trailer,SwiftTrans,DR4860
+VH0342,TS14QZ3415,truck,NorthStar Logistics,DR8357
+VH0343,TS11CV8133,container_truck,Apex Freight,DR3422
+VH0344,TS06MR7510,truck,SwiftTrans,DR6343
+VH0345,TS14SQ7874,truck,NorthStar Logistics,DR7790
+VH0346,TS06SY2654,trailer,BlueRoute Cargo,DR9775
+VH0347,TS14PB3821,truck,BlueRoute Cargo,DR7602
+VH0348,TS11KW4892,trailer,NorthStar Logistics,DR8785
+VH0349,TS12WV2609,truck,Apex Freight,DR3201
+VH0350,TS11TU2462,container_truck,Apex Freight,DR8237
+VH0351,TS05QZ3604,trailer,NorthStar Logistics,DR6097
+VH0352,TS07GG1944,truck,Apex Freight,DR1541
+VH0353,TS10OQ7503,container_truck,NorthStar Logistics,DR1500
+VH0354,TS14RL6640,truck,Apex Freight,DR5237
+VH0355,TS14YG4626,truck,Apex Freight,DR4387
+VH0356,TS05PE3837,truck,SwiftTrans,DR1138
+VH0357,TS15IN7168,trailer,BlueRoute Cargo,DR8520
+VH0358,TS11SD1120,truck,SwiftTrans,DR7131
+VH0359,TS06PC6509,trailer,BlueRoute Cargo,DR6327
+VH0360,TS07QY4937,trailer,NorthStar Logistics,DR7620
+VH0361,TS12JI7857,trailer,Metro Haulage,DR7361
+VH0362,TS10XW4643,trailer,SwiftTrans,DR8794
+VH0363,TS13FJ2599,truck,Metro Haulage,DR3096
+VH0364,TS15KU2463,trailer,Apex Freight,DR6820
+VH0365,TS14JO2929,truck,Metro Haulage,DR1879
+VH0366,TS08QD7253,trailer,SwiftTrans,DR5888
+VH0367,TS10NS8496,container_truck,Apex Freight,DR6183
+VH0368,TS07KU1950,container_truck,NorthStar Logistics,DR8406
+VH0369,TS12ZY2442,container_truck,Apex Freight,DR8105
+VH0370,TS05RG7112,truck,NorthStar Logistics,DR6279
+VH0371,TS08HW6641,truck,BlueRoute Cargo,DR3112
+VH0372,TS05JJ8469,truck,SwiftTrans,DR9587
+VH0373,TS10YG3701,container_truck,Metro Haulage,DR1313
+VH0374,TS05SQ3768,trailer,NorthStar Logistics,DR7006
+VH0375,TS13TB1785,container_truck,NorthStar Logistics,DR1323
+VH0376,TS09PW3508,truck,Apex Freight,DR1152
+VH0377,TS14TW3247,trailer,Metro Haulage,DR2718
+VH0378,TS12GT4272,truck,BlueRoute Cargo,DR9571
+VH0379,TS13PG8875,trailer,BlueRoute Cargo,DR4842
+VH0380,TS15PE2475,trailer,SwiftTrans,DR2229
+VH0381,TS09IO1820,container_truck,NorthStar Logistics,DR3862
+VH0382,TS06DY1751,truck,NorthStar Logistics,DR3267
+VH0383,TS09XC7105,truck,BlueRoute Cargo,DR3996
+VH0384,TS12ZN3732,truck,NorthStar Logistics,DR3171
+VH0385,TS14PZ8178,container_truck,Apex Freight,DR7221
+VH0386,TS07PP2850,truck,Metro Haulage,DR8220
+VH0387,TS15QY4669,truck,BlueRoute Cargo,DR9504
+VH0388,TS12LV7305,truck,Apex Freight,DR1894
+VH0389,TS12FC9055,container_truck,BlueRoute Cargo,DR4946
+VH0390,TS11MH2291,truck,Metro Haulage,DR8277
+VH0391,TS06PX1291,truck,NorthStar Logistics,DR7609
+VH0392,TS14TU5990,trailer,SwiftTrans,DR4389
+VH0393,TS08OK8751,container_truck,BlueRoute Cargo,DR8414
+VH0394,TS10UZ5783,container_truck,SwiftTrans,DR9552
+VH0395,TS11DI4209,truck,Apex Freight,DR2978
+VH0396,TS06YN1761,truck,SwiftTrans,DR3018
+VH0397,TS05QX1795,trailer,SwiftTrans,DR8091
+VH0398,TS07XE2696,container_truck,Metro Haulage,DR6273
+VH0399,TS09MK5819,truck,Metro Haulage,DR3185
+VH0400,TS13KW4560,trailer,Apex Freight,DR4435
+VH0401,TS15FQ9888,trailer,BlueRoute Cargo,DR2890
+VH0402,TS11VX9747,truck,BlueRoute Cargo,DR7920
+VH0403,TS15BG5374,truck,Apex Freight,DR5695
+VH0404,TS08YR1529,truck,BlueRoute Cargo,DR8415
+VH0405,TS15RM4892,container_truck,SwiftTrans,DR5712
+VH0406,TS10RB1212,container_truck,BlueRoute Cargo,DR4327
+VH0407,TS15LY9955,container_truck,SwiftTrans,DR4218
+VH0408,TS07FX9418,truck,NorthStar Logistics,DR7180
+VH0409,TS14IA6415,truck,Metro Haulage,DR3536
+VH0410,TS14VJ9037,container_truck,SwiftTrans,DR6866
+VH0411,TS13FN9897,truck,SwiftTrans,DR7609
+VH0412,TS10LJ4579,truck,SwiftTrans,DR9691
+VH0413,TS15LO4937,container_truck,SwiftTrans,DR4994
+VH0414,TS13XJ1404,truck,SwiftTrans,DR7143
+VH0415,TS08KQ2349,truck,NorthStar Logistics,DR3742
+VH0416,TS15YG7950,truck,NorthStar Logistics,DR4368
+VH0417,TS07AO6434,trailer,NorthStar Logistics,DR2433
+VH0418,TS14HI7678,truck,Metro Haulage,DR8391
+VH0419,TS06RA2036,truck,SwiftTrans,DR1745
+VH0420,TS15JT2417,truck,BlueRoute Cargo,DR8170
+VH0421,TS13HE7406,container_truck,SwiftTrans,DR5832
+VH0422,TS05RR3316,truck,NorthStar Logistics,DR1684
+VH0423,TS09GX6633,trailer,Apex Freight,DR7760
+VH0424,TS09GD3971,truck,SwiftTrans,DR1891
+VH0425,TS06ID4234,trailer,SwiftTrans,DR8982
+VH0426,TS09TC4170,truck,BlueRoute Cargo,DR8960
+VH0427,TS07SS6971,trailer,BlueRoute Cargo,DR8017
+VH0428,TS15NI6889,truck,Apex Freight,DR6432
+VH0429,TS06FU2343,truck,BlueRoute Cargo,DR3293
+VH0430,TS06AQ1511,truck,SwiftTrans,DR7637
+VH0431,TS13PU3435,container_truck,BlueRoute Cargo,DR7430
+VH0432,TS13QC7500,trailer,BlueRoute Cargo,DR9227
+VH0433,TS13EO3608,container_truck,Apex Freight,DR3395
+VH0434,TS08CI7052,container_truck,Apex Freight,DR1701
+VH0435,TS12BB6309,truck,NorthStar Logistics,DR9542
+VH0436,TS14FM7201,container_truck,BlueRoute Cargo,DR2275
+VH0437,TS10LP8898,truck,SwiftTrans,DR1108
+VH0438,TS15IG3461,truck,Apex Freight,DR3578
+VH0439,TS11ZK2856,trailer,Metro Haulage,DR8844
+VH0440,TS05HB3095,trailer,SwiftTrans,DR3639
+VH0441,TS07IF9464,truck,Metro Haulage,DR1305
+VH0442,TS12PF4594,container_truck,Metro Haulage,DR3338
+VH0443,TS15KO2127,trailer,Apex Freight,DR7196
+VH0444,TS15NE2577,truck,Apex Freight,DR8796
+VH0445,TS06PV3135,truck,SwiftTrans,DR9835
+VH0446,TS13NH8899,truck,Metro Haulage,DR6742
+VH0447,TS08CJ9908,truck,Metro Haulage,DR5223
+VH0448,TS06QA7144,trailer,Apex Freight,DR6175
+VH0449,TS09IR7939,truck,SwiftTrans,DR6990
+VH0450,TS11RZ8904,container_truck,Apex Freight,DR7065
+VH0451,TS11XE2951,truck,Apex Freight,DR8317
+VH0452,TS13TW1852,truck,Apex Freight,DR7375
+VH0453,TS11CC5310,container_truck,Apex Freight,DR7075
+VH0454,TS15QJ1941,truck,Apex Freight,DR9099
+VH0455,TS09GB9364,truck,SwiftTrans,DR4795
+VH0456,TS05FC5520,trailer,Metro Haulage,DR6785
+VH0457,TS06CR5661,truck,SwiftTrans,DR6703
+VH0458,TS14AI3867,truck,Metro Haulage,DR9294
+VH0459,TS13IR5098,truck,Metro Haulage,DR7178
+VH0460,TS15OS1448,container_truck,Metro Haulage,DR2904
+VH0461,TS08ZK7757,truck,BlueRoute Cargo,DR9462
+VH0462,TS06MV6603,trailer,NorthStar Logistics,DR3924
+VH0463,TS15GP4271,truck,Apex Freight,DR4965
+VH0464,TS10EY2747,truck,NorthStar Logistics,DR2285
+VH0465,TS10TK9066,trailer,SwiftTrans,DR5501
+VH0466,TS08YS3101,container_truck,NorthStar Logistics,DR9613
+VH0467,TS11VY3863,container_truck,Metro Haulage,DR2972
+VH0468,TS15GM2650,truck,BlueRoute Cargo,DR6924
+VH0469,TS12TK6995,truck,Apex Freight,DR9171
+VH0470,TS09OF3148,truck,SwiftTrans,DR4744
+VH0471,TS08EZ3450,container_truck,Metro Haulage,DR1159
+VH0472,TS10ZP5915,truck,BlueRoute Cargo,DR1781
+VH0473,TS12UD8370,trailer,BlueRoute Cargo,DR5256
+VH0474,TS11DL4259,trailer,SwiftTrans,DR9821
+VH0475,TS12CM5694,truck,Metro Haulage,DR3373
+VH0476,TS14SM2168,container_truck,NorthStar Logistics,DR3654
+VH0477,TS09TU7479,truck,BlueRoute Cargo,DR8289
+VH0478,TS07AE4844,truck,BlueRoute Cargo,DR2311
+VH0479,TS13BA7504,truck,SwiftTrans,DR2363
+VH0480,TS09HH5655,trailer,Metro Haulage,DR3071
+VH0481,TS10KP8654,container_truck,SwiftTrans,DR5463
+VH0482,TS14TO8126,truck,SwiftTrans,DR9745
+VH0483,TS12JL7753,truck,BlueRoute Cargo,DR3551
+VH0484,TS12RA9059,truck,Metro Haulage,DR5908
+VH0485,TS13LG7745,container_truck,SwiftTrans,DR8161
+VH0486,TS11HI2297,truck,Metro Haulage,DR4924
+VH0487,TS15XR5404,container_truck,Metro Haulage,DR4080
+VH0488,TS14OI9060,truck,Apex Freight,DR6253
+VH0489,TS06JI3048,truck,Metro Haulage,DR1134
+VH0490,TS11JZ9165,truck,BlueRoute Cargo,DR8597
+VH0491,TS11CR8702,truck,Apex Freight,DR4148
+VH0492,TS08MY8257,container_truck,Apex Freight,DR1549
+VH0493,TS08PM6113,trailer,BlueRoute Cargo,DR3598
+VH0494,TS09PU5895,trailer,Apex Freight,DR6905
+VH0495,TS10AF5523,container_truck,SwiftTrans,DR2960
+VH0496,TS12WT3539,truck,BlueRoute Cargo,DR2466
+VH0497,TS15BB6824,truck,Apex Freight,DR9787
+VH0498,TS10ZO4161,truck,NorthStar Logistics,DR7189
+VH0499,TS12RJ9892,truck,Metro Haulage,DR4109
+VH0500,TS09TR3627,truck,NorthStar Logistics,DR9702

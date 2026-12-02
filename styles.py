@@ -99,6 +99,13 @@ section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.yf-side
   border:1px solid rgba(255,255,255,.15);border-radius:999px;
   background:rgba(255,255,255,.08);color:#ECF2ED;font-size:11.5px;font-weight:600;
 }
+.yf-or-capture{
+  display:flex;align-items:center;gap:10px;margin:6px 0;
+  color:var(--muted);font-size:11px;font-weight:600;
+}
+.yf-or-capture:before,.yf-or-capture:after{
+  content:"";height:1px;flex:1;background:rgba(29,36,40,.10);
+}
 .dot{
   width:8px;height:8px;border-radius:50%;background:#76D39C;
   box-shadow:0 0 0 3px rgba(118,211,156,.16);flex:none;
@@ -213,6 +220,17 @@ div[data-testid="stTextArea"] label,div[data-testid="stNumberInput"] label,
 div[data-testid="stDateInput"] label{
   color:#4D565C;font-size:11.5px;font-weight:700;padding-bottom:4px;
 }
+div[data-testid="stFileUploader"] label,div[data-testid="stCameraInput"] label{
+  color:#4D565C;font-size:11.5px;font-weight:700;padding-bottom:4px;
+}
+div[data-testid="stFileUploaderDropzone"]{
+  background:rgba(255,255,255,.60);border:1px dashed rgba(31,77,54,.34);
+  border-radius:var(--radius-control);transition:border-color .14s ease,background .14s ease;
+}
+div[data-testid="stFileUploaderDropzone"]:hover{
+  background:rgba(255,255,255,.86);border-color:var(--forest);
+}
+div[data-testid="stImage"] img{border:1px solid rgba(29,36,40,.10);border-radius:12px;}
 input:focus-visible,textarea:focus-visible,
 div[data-baseweb="select"]:focus-within > div{
   outline:none !important;border-color:var(--forest) !important;
@@ -226,6 +244,13 @@ div[data-testid="stButton"] button,div[data-testid="stFormSubmitButton"] button{
 }
 div[data-testid="stButton"] button:hover,div[data-testid="stFormSubmitButton"] button:hover{
   border-color:var(--forest-deep);background:var(--forest-deep);color:#fff;
+}
+div[data-testid="stButton"] button[kind="secondary"]{
+  border-color:rgba(31,77,54,.22);background:rgba(255,255,255,.48);
+  color:var(--forest);
+}
+div[data-testid="stButton"] button[kind="secondary"]:hover{
+  border-color:var(--forest);background:rgba(255,255,255,.82);color:var(--forest);
 }
 div[data-testid="stButton"] button:focus-visible,
 div[data-testid="stFormSubmitButton"] button:focus-visible{

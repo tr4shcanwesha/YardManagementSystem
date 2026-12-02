@@ -2,8 +2,13 @@
 
 from collections import Counter
 from datetime import datetime, timedelta
+from hashlib import sha256
+from io import BytesIO
+import re
 
+import numpy as np
 import streamlit as st
+from PIL import Image, ImageEnhance, ImageOps
 
 from components import duration, escaped, html, pill
 from data import (
@@ -35,6 +40,10 @@ PAGE_COPY = {
     "Analytics": "Explore live yard utilization and recent vehicle departures.",
 }
 
+PLATE_PATTERN = re.compile(r"^([A-Z]{2})(\d{1,2})([A-Z]{1,3})(\d{4})$")
+LETTER_POSITION_FIXES = str.maketrans({"0": "O", "1": "I", "8": "B", "5": "S"})
+DIGIT_POSITION_FIXES = str.maketrans({"O": "0", "I": "1", "B": "8", "S": "5"})
+
 NAV_ICONS = {
     "Overview": "grid",
     "Vehicle Entry": "truck",
@@ -44,6 +53,99 @@ NAV_ICONS = {
     "Vehicle History": "history",
     "Analytics": "chart",
 }
+
+
+@st.cache_resource(show_spinner=False)
+def _get_ocr_reader():
+    import easyocr
+
+    return easyocr.Reader(["en"], gpu=False)
+
+
+def _preprocess_plate_image(image_bytes: bytes) -> np.ndarray:
+    with Image.open(BytesIO(image_bytes)) as source:
+        grayscale = ImageOps.grayscale(ImageOps.exif_transpose(source))
+
+    width, height = grayscale.size
+    scale = min(3.0, 1800 / max(width, height))
+    if scale != 1:
+        grayscale = grayscale.resize(
+            (round(width * scale), round(height * scale)),
+            Image.Resampling.LANCZOS,
+        )
+    enhanced = ImageEnhance.Contrast(grayscale).enhance(1.8)
+    return np.asarray(enhanced)
+
+
+def _extract_plate(detections: list[tuple[str, float]]) -> tuple[str, float] | None:
+    candidates: list[tuple[str, float]] = []
+    texts = list(detections)
+    if len(texts) > 1:
+        texts.append((
+            "".join(text for text, _ in detections),
+            sum(confidence for _, confidence in detections) / len(detections),
+        ))
+
+    for text, confidence in texts:
+        normalized = re.sub(r"[^A-Z0-9]", "", text.upper())
+        for start in range(len(normalized)):
+            found = False
+            for length in range(min(11, len(normalized) - start), 7, -1):
+                token = normalized[start:start + length]
+                for district_length in (2, 1):
+                    for series_length in (1, 2, 3):
+                        if 2 + district_length + series_length + 4 != length:
+                            continue
+                        district_start = 2
+                        series_start = district_start + district_length
+                        digits_start = series_start + series_length
+                        corrected = (
+                            token[:2].translate(LETTER_POSITION_FIXES)
+                            + token[district_start:series_start].translate(DIGIT_POSITION_FIXES)
+                            + token[series_start:digits_start].translate(LETTER_POSITION_FIXES)
+                            + token[digits_start:].translate(DIGIT_POSITION_FIXES)
+                        )
+                        match = PLATE_PATTERN.fullmatch(corrected)
+                        if match:
+                            state, district, series, number = match.groups()
+                            plate = f"{state}{district} {series} {number}"
+                            candidates.append((plate, confidence))
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
+                    break
+            if found:
+                break
+
+    return max(candidates, key=lambda item: item[1]) if candidates else None
+
+
+def _read_plate(image_bytes: bytes) -> tuple[str, float] | None:
+    image = _preprocess_plate_image(image_bytes)
+    results = _get_ocr_reader().readtext(image, detail=1)
+    return _extract_plate([
+        (str(result[1]), float(result[2]))
+        for result in results
+    ])
+
+
+def _reset_vehicle_photo() -> None:
+    for key in (
+        "vehicle_entry_plate_upload",
+        "vehicle_entry_plate_camera",
+        "vehicle_entry_photo_bytes",
+        "vehicle_entry_photo_source",
+        "vehicle_entry_ocr_upload_fingerprint",
+        "vehicle_entry_ocr_camera_fingerprint",
+        "vehicle_entry_ocr_status",
+        "vehicle_entry_ocr_error",
+        "vehicle_entry_ocr_source",
+        "vehicle_entry_ocr_plate",
+        "vehicle_entry_ocr_confidence",
+    ):
+        st.session_state.pop(key, None)
 
 
 def _navigate(page: str) -> None:
@@ -300,36 +402,143 @@ def render_overview(vehicles: list[Vehicle], activity: list[Activity]) -> None:
 def render_vehicle_entry(vehicles: list[Vehicle], activity: list[Activity]) -> None:
     st.subheader("New vehicle arrival")
     st.write("Register the vehicle to add it to the live queue.")
-    with st.form("vehicle_entry_form", clear_on_submit=True):
-        vehicle_number = st.text_input("Vehicle registration", placeholder="e.g. TS09 AB 4821")
-        carrier = st.text_input("Carrier", placeholder="e.g. BlueDart Logistics")
-        submitted = st.form_submit_button("Register vehicle")
 
-    if submitted:
-        normalized_number = vehicle_number.strip().upper()
-        if not normalized_number or not carrier.strip():
-            st.error("Enter both a vehicle registration and carrier.")
-        elif any(
-            record["vehicle"].casefold() == normalized_number.casefold()
-            for record in vehicles
-        ):
-            st.error("That vehicle already exists in the queue or vehicle records.")
-        else:
-            now = datetime.now().replace(second=0, microsecond=0)
-            vehicles.append({
-                "vehicle": normalized_number,
-                "carrier": carrier.strip(),
-                "arrival": now.strftime("%I:%M %p"),
-                "entry_time": now.isoformat(),
-                "exit_time": "",
-                "status": "Waiting",
-                "location": "queue",
-                "slot": "",
-                "dwell_minutes": 0,
-                "turnaround_minutes": 0,
-            })
-            _record_activity(activity, f"{normalized_number} registered at vehicle entry", "enter")
-            st.success(f"{normalized_number} was added to the vehicle queue.")
+    if st.session_state.pop("vehicle_entry_clear_form_on_next_run", False):
+        st.session_state["vehicle_entry_vehicle_number"] = ""
+        st.session_state["vehicle_entry_carrier"] = ""
+    if st.session_state.pop("vehicle_entry_clear_photo_on_next_run", False):
+        _reset_vehicle_photo()
+
+    upload_column, registration_column = st.columns(2, gap="medium")
+    with upload_column:
+        with st.container(border=True):
+            html('<div class="card-h"><h3>Upload a plate photo</h3></div>')
+
+            if "vehicle_entry_photo_bytes" not in st.session_state:
+                uploaded_image = st.file_uploader(
+                    "Choose a JPG or PNG image",
+                    type=["jpg", "jpeg", "png"],
+                    key="vehicle_entry_plate_upload",
+                )
+                html('<div class="yf-or-capture">or capture</div>')
+                camera_image = st.camera_input(
+                    "Take a plate photo",
+                    key="vehicle_entry_plate_camera",
+                )
+
+                selected_image = camera_image or uploaded_image
+                if selected_image is not None:
+                    image_bytes = selected_image.getvalue()
+                    source = "camera" if camera_image is not None else "upload"
+                    st.session_state["vehicle_entry_photo_bytes"] = image_bytes
+                    st.session_state["vehicle_entry_photo_source"] = source
+                    fingerprint = sha256(image_bytes).hexdigest()
+                    fingerprint_key = f"vehicle_entry_ocr_{source}_fingerprint"
+                    if st.session_state.get(fingerprint_key) != fingerprint:
+                        st.session_state[fingerprint_key] = fingerprint
+                        st.session_state["vehicle_entry_ocr_source"] = source
+                        with st.spinner("Reading the vehicle number…"):
+                            try:
+                                detection = _read_plate(image_bytes)
+                            except (ImportError, OSError, RuntimeError, ValueError) as error:
+                                st.session_state["vehicle_entry_ocr_status"] = "error"
+                                st.session_state["vehicle_entry_ocr_error"] = str(error)
+                            else:
+                                if detection is None:
+                                    st.session_state["vehicle_entry_ocr_status"] = "not_found"
+                                    st.session_state["vehicle_entry_ocr_confidence"] = 0.0
+                                else:
+                                    plate, confidence = detection
+                                    confidence = max(0.0, min(1.0, confidence))
+                                    st.session_state["vehicle_entry_ocr_status"] = "detected"
+                                    st.session_state["vehicle_entry_ocr_plate"] = plate
+                                    st.session_state["vehicle_entry_ocr_confidence"] = confidence
+                                    st.session_state["vehicle_entry_vehicle_number"] = plate
+                        st.rerun()
+
+            photo_bytes = st.session_state.get("vehicle_entry_photo_bytes")
+            if photo_bytes is not None:
+                st.image(photo_bytes, caption="Plate photo", width="stretch")
+                st.button(
+                    "Retake",
+                    key="vehicle_entry_retake_photo",
+                    on_click=_reset_vehicle_photo,
+                    type="secondary",
+                )
+
+            ocr_status = st.session_state.get("vehicle_entry_ocr_status")
+            if photo_bytes is not None and ocr_status == "detected":
+                confidence = st.session_state["vehicle_entry_ocr_confidence"]
+                st.caption(
+                    f'Detected plate: {st.session_state["vehicle_entry_ocr_plate"]}'
+                )
+                st.progress(confidence, text=f"OCR confidence · {confidence:.0%}")
+            elif photo_bytes is not None and ocr_status == "not_found":
+                st.warning("No plate detected. Retake the photo or type the number.")
+            elif photo_bytes is not None and ocr_status == "error":
+                st.error(
+                    "OCR could not process the photo: "
+                    + st.session_state["vehicle_entry_ocr_error"]
+                )
+
+    with registration_column:
+        with st.container(border=True):
+            html('<div class="card-h"><h3>Vehicle registration</h3></div>')
+            with st.form("vehicle_entry_form", clear_on_submit=True):
+                vehicle_number = st.text_input(
+                    "Vehicle number",
+                    placeholder="TS09 AB 4821",
+                    key="vehicle_entry_vehicle_number",
+                )
+                carrier = st.text_input(
+                    "Carrier",
+                    placeholder="e.g. BlueDart Logistics",
+                    key="vehicle_entry_carrier",
+                )
+                submitted = st.form_submit_button(
+                    "Register",
+                    use_container_width=True,
+                )
+
+            if submitted:
+                compact_number = re.sub(r"[^A-Z0-9]", "", vehicle_number.upper())
+                match = PLATE_PATTERN.fullmatch(compact_number)
+                if not match or not carrier.strip():
+                    st.error("Enter a valid vehicle number and carrier.")
+                else:
+                    state, district, series, number = match.groups()
+                    normalized_number = f"{state}{district} {series} {number}"
+                    duplicate_inside = any(
+                        record["location"] == "yard"
+                        and re.sub(r"[^A-Z0-9]", "", record["vehicle"].upper())
+                        == compact_number
+                        for record in vehicles
+                    )
+                    if duplicate_inside:
+                        st.error("This vehicle is already inside the yard.")
+                    else:
+                        now = datetime.now().replace(second=0, microsecond=0)
+                        vehicles.append({
+                            "vehicle": normalized_number,
+                            "carrier": carrier.strip(),
+                            "arrival": now.strftime("%I:%M %p"),
+                            "entry_time": now.isoformat(),
+                            "exit_time": "",
+                            "status": "Waiting",
+                            "location": "queue",
+                            "slot": "",
+                            "dwell_minutes": 0,
+                            "turnaround_minutes": 0,
+                        })
+                        _record_activity(
+                            activity,
+                            f"{normalized_number} registered at vehicle entry",
+                            "enter",
+                        )
+                        st.session_state["vehicle_entry_clear_form_on_next_run"] = True
+                        st.session_state["vehicle_entry_clear_photo_on_next_run"] = True
+                        st.toast(f"{normalized_number} registered successfully.", icon="✅")
+                        st.rerun()
 
     st.subheader("Queue snapshot")
     queue = [vehicle for vehicle in vehicles if vehicle["location"] == "queue"]
